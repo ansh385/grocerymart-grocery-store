@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop — GroceryMart</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" />
+  <style>
+    :root {
+      --green: #2D5A1B;
+      --amber: #C4881A;
+      --rust: #B53D18;
+      --cream: #F2EBD9;
+      --paper: #FAF6EE;
+      --ink: #1A1A17;
+      --stone: #7A7468;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: rgba(26, 26, 23, .97);
+      backdrop-filter: blur(16px);
+      height: 64px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pip {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      animation: pip 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pip {
+
+      0%,
+      100% {
+        transform: scale(1)
+      }
+
+      50% {
+        transform: scale(1.8)
+      }
+    }
+
+    .nav-a {
+      color: rgba(255, 255, 255, .6);
+      font-size: .84rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color .2s;
+    }
+
+    .nav-a:hover,
+    .nav-a.active {
+      color: #fff;
+    }
+
+    .cart-btn {
+      background: none;
+      border: none;
+      color: rgba(255, 255, 255, .7);
+      font-size: 1.1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+
+    .cart-btn:hover {
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+    }
+
+    .cart-count {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      background: var(--amber);
+      color: var(--ink);
+      font-size: .5rem;
+      font-weight: 800;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+    }
+
+    .cart-count.on {
+      opacity: 1;
+    }
+
+    /* PAGE HEADER */
+    .page-hdr {
+      background: var(--ink);
+      padding: 48px 0 32px;
+    }
+
+    .page-hdr h1 {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .page-hdr p {
+      color: rgba(255, 255, 255, .45);
+      font-size: .9rem;
+      margin-top: 6px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: 6px;
+      font-size: .75rem;
+      color: rgba(255, 255, 255, .35);
+      list-style: none;
+      padding: 0;
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: rgba(255, 255, 255, .5);
+    }
+
+    .breadcrumb a:hover {
+      color: var(--amber);
+    }
+
+    /* FILTER SIDEBAR */
+    .sidebar {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid rgba(26, 26, 23, .08);
+      padding: 20px;
+      position: sticky;
+      top: 80px;
+    }
+
+    .sb-head {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--cream);
+    }
+
+    .sb-section {
+      margin-bottom: 18px;
+    }
+
+    .sb-label {
+      display: block;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 10px;
+    }
+
+    .cb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .84rem;
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+
+    .cb:hover {
+      color: var(--green);
+    }
+
+    .cb input {
+      accent-color: var(--green);
+    }
+
+    input[type=range] {
+      accent-color: var(--green);
+      width: 100%;
+    }
+
+    .apply-btn {
+      width: 100%;
+      background: var(--green);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px;
+      font-weight: 600;
+      font-size: .85rem;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .apply-btn:hover {
+      background: #3A7524;
+    }
+
+    /* MOBILE FILTER STRIP */
+    .filter-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .fchip {
+      flex-shrink: 0;
+      padding: 7px 16px;
+      border-radius: 50px;
+      border: 1.5px solid var(--green);
+      background: transparent;
+      color: var(--green);
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .2s, color .2s;
+    }
+
+    .fchip:hover,
+    .fchip.on {
+      background: var(--green);
+      color: #fff;
+    }
+
+    /* SORT BAR */
+    .sort-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sort-bar p {
+      font-size: .84rem;
+      color: var(--stone);
+      margin: 0;
+    }
+
+    .sort-select {
+      border: 1.5px solid var(--cream);
+      background: #fff;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: .82rem;
+      font-family: 'Inter', sans-serif;
+      cursor: pointer;
+      outline: none;
+      color: var(--ink);
+    }
+
+    .sort-select:focus {
+      border-color: var(--green);
+    }
+
+    /* PRODUCT CARD */
+    .prod-card {
+      background: #fff;
+      border-radius: 14px;
+      border: 1px solid rgba(26, 26, 23, .07);
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow .3s, transform .25s;
+    }
+
+    .prod-card:hover {
+      box-shadow: 0 16px 40px rgba(45, 90, 27, .13);
+      transform: translateY(-4px);
+    }
+
+    .prod-img-wrap {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: var(--cream);
+      flex-shrink: 0;
+    }
+
+    .prod-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+      display: block;
+    }
+
+    .prod-card:hover .prod-img-wrap img {
+      transform: scale(1.07);
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: .58rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .b-organic {
+      background: var(--green);
+      color: #FAF6EE;
+    }
+
+    .b-sale {
+      background: var(--rust);
+      color: #fff;
+    }
+
+    .b-fresh {
+      background: #3A7524;
+      color: #fff;
+    }
+
+    .b-new {
+      background: var(--amber);
+      color: var(--ink);
+    }
+
+    .prod-body {
+      padding: 14px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .prod-cat {
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #6B8F5E;
+      margin-bottom: 5px;
+    }
+
+    .prod-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      flex: 1;
+    }
+
+    .prod-stars {
+      font-size: .68rem;
+      color: #d97706;
+      margin-bottom: 10px;
+    }
+
+    .prod-stars span {
+      color: var(--stone);
+    }
+
+    .prod-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .prod-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--green);
+      line-height: 1;
+    }
+
+    .prod-price sub {
+      font-size: .6rem;
+      font-weight: 400;
+      font-family: 'Inter', sans-serif;
+      color: var(--stone);
+    }
+
+    .prod-price del {
+      font-size: .68rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      color: #bbb;
+      margin-left: 4px;
+    }
+
+    .atc {
+      width: 38px;
+      height: 38px;
+      border: none;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #FAF6EE;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background .2s, transform .2s;
+    }
+
+    .atc:hover {
+      background: var(--rust);
+      transform: scale(1.1);
+    }
+
+    .atc.bounce {
+      animation: abounce .4s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    @keyframes abounce {
+      0% {
+        transform: scale(1)
+      }
+
+      40% {
+        transform: scale(.7)
+      }
+
+      70% {
+        transform: scale(1.3)
+      }
+
+      100% {
+        transform: scale(1)
+      }
+    }
+
+    /* PAGINATION */
+    .page-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(26, 26, 23, .15);
+      background: #fff;
+      font-size: .84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .page-btn:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .page-btn.on {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .page-btn:disabled {
+      opacity: .4;
+      cursor: default;
+    }
+
+    /* TOAST */
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      background: var(--ink);
+      color: #FAF6EE;
+      padding: 12px 18px;
+      border-radius: 9px;
+      font-size: .83rem;
+      font-weight: 500;
+      border-left: 3px solid var(--amber);
+      box-shadow: 0 8px 28px rgba(26, 26, 23, .25);
+      z-index: 9000;
+      transform: translateX(calc(100% + 30px));
+      transition: transform .4s cubic-bezier(.19, 1, .22, 1);
+    }
+
+    .toast-msg.show {
+      transform: none;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, .4);
+    }
+
+    .f-brand {
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .pay-chip {
+      background: rgba(255, 255, 255, .07);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: .65rem;
+      color: rgba(255, 255, 255, .4);
+    }
+
+    /* BACK TO TOP */
+    #btt {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      z-index: 99;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .3s, transform .3s, background .2s;
+      pointer-events: none;
+    }
+
+    #btt.show {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    #btt:hover {
+      background: var(--amber);
+      color: var(--ink);
+    }
+
+    @media(max-width:767px) {
+      .prod-img-wrap {
+        height: 170px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container-xl h-100 d-flex align-items-center justify-content-between gap-3">
+      <a href="index.html" class="brand"><span class="pip"></span>GroceryMart</a>
+      <div class="d-none d-lg-flex gap-1">
+        <a href="index.html" class="nav-a">Home</a>
+        <a href="shop.html" class="nav-a active">Shop</a>
+        <a href="product.html" class="nav-a">Products</a>
+        <a href="cart.html" class="nav-a">Cart</a>
+        <a href="contact.html" class="nav-a">Contact</a>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <div class="d-none d-md-flex align-items-center gap-2 px-3 py-2 rounded-2"
+          style="background:rgba(255,255,255,.09);border:1.5px solid rgba(255,255,255,.12);">
+          <i class="bi bi-search" style="color:rgba(255,255,255,.4);font-size:.8rem;"></i>
+          <input id="navSearch" type="text" placeholder="Search products…"
+            style="background:none;border:none;outline:none;color:#fff;font-size:.82rem;width:160px;"
+            oninput="searchProducts(this.value)">
+        </div>
+        <button class="cart-btn" onclick="location.href='cart.html'" title="Cart">
+          <i class="bi bi-bag"></i>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-hdr">
+    <div class="container-xl px-4">
+      <ol class="breadcrumb">
+        <li><a href="index.html">Home</a></li>
+        <li class="px-1 opacity-50">/</li>
+        <li>Shop</li>
+      </ol>
+      <h1>The full shop</h1>
+      <p>500+ certified organic products — picked fresh, delivered in 30 minutes.</p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <section class="py-4 py-lg-5">
+    <div class="container-xl px-4">
+      <div class="row g-4">
+
+        <!-- SIDEBAR -->
+        <div class="col-lg-3 d-none d-lg-block">
+          <div class="sidebar">
+            <div class="sb-head">Filter products</div>
+            <div class="sb-section">
+              <span class="sb-label">Category</span>
+              <label class="cb"><input type="checkbox" data-cat="all" checked onchange="handleCat(this)"> All
+                products</label>
+              <label class="cb"><input type="checkbox" data-cat="Vegetables" onchange="handleCat(this)">
+                Vegetables</label>
+              <label class="cb"><input type="checkbox" data-cat="Fruits" onchange="handleCat(this)"> Fruits</label>
+              <label class="cb"><input type="checkbox" data-cat="Dairy" onchange="handleCat(this)"> Dairy</label>
+              <label class="cb"><input type="checkbox" data-cat="Eggs" onchange="handleCat(this)"> Eggs</label>
+            </div>
+            <div class="sb-section">
+              <span class="sb-label">Max price: <strong id="priceLabel">₹200</strong></span>
+              <input type="range" min="20" max="250" value="200" id="priceRange"
+                oninput="document.getElementById('priceLabel').textContent='₹'+this.value; currentPage=1; renderGrid()">
+            </div>
+            <div class="sb-section">
+              <span class="sb-label">Label</span>
+              <label class="cb"><input type="checkbox" data-tag="organic" onchange="currentPage=1;renderGrid()">
+                Organic</label>
+              <label class="cb"><input type="checkbox" data-tag="fresh" onchange="currentPage=1;renderGrid()">
+                Fresh</label>
+              <label class="cb"><input type="checkbox" data-tag="sale" onchange="currentPage=1;renderGrid()"> On
+                sale</label>
+              <label class="cb"><input type="checkbox" data-tag="new" onchange="currentPage=1;renderGrid()"> New</label>
+            </div>
+            <button class="apply-btn" onclick="resetFilters()">Reset filters</button>
+          </div>
+        </div>
+
+        <!-- PRODUCTS -->
+        <div class="col-12 col-lg-9">
+
+          <!-- Mobile filter strip -->
+          <div class="filter-strip mb-3 d-lg-none">
+            <button class="fchip on" onclick="mobileCat(this,'all')">All</button>
+            <button class="fchip" onclick="mobileCat(this,'Vegetables')">🥦 Vegetables</button>
+            <button class="fchip" onclick="mobileCat(this,'Fruits')">🍎 Fruits</button>
+            <button class="fchip" onclick="mobileCat(this,'Dairy')">🥛 Dairy</button>
+            <button class="fchip" onclick="mobileCat(this,'Eggs')">🥚 Eggs</button>
+            <button class="fchip" onclick="mobileTag(this,'organic')">Organic</button>
+            <button class="fchip" onclick="mobileTag(this,'sale')">On Sale</button>
+          </div>
+
+          <!-- Sort bar -->
+          <div class="sort-bar">
+            <p>Showing <strong id="countLabel">8</strong> products</p>
+            <select class="sort-select" id="sortSelect" onchange="currentPage=1;renderGrid()">
+              <option value="default">Best sellers</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="rating">Top Rated</option>
+            </select>
+          </div>
+
+          <!-- Grid -->
+          <div class="row row-cols-2 row-cols-md-3 g-3" id="shopGrid"></div>
+
+          <!-- Empty state -->
+          <div id="emptyState" class="text-center py-5" style="display:none;">
+            <div style="font-size:3.5rem;margin-bottom:14px;">🔍</div>
+            <h4 style="font-family:'Playfair Display',serif;margin-bottom:8px;">No products found</h4>
+            <p style="color:var(--stone);font-size:.9rem;">Try adjusting your filters or search.</p>
+            <button class="apply-btn mt-3" style="width:auto;padding:10px 24px;" onclick="resetFilters()">Clear
+              filters</button>
+          </div>
+
+          <!-- Pagination -->
+          <div class="d-flex justify-content-center gap-2 mt-4" id="pagination"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4">
+    <div class="container-xl px-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <div class="f-brand mb-1">GroceryMart</div>
+        <p style="font-size:.75rem;margin:0;">© anshgajjar 2026 GroceryMart. All rights reserved.</p>
+      </div>
+      <div class="d-flex flex-wrap gap-3 align-items-center">
+        <div class="d-flex gap-3">
+          <a href="index.html" style="color:rgba(255,255,255,.45);font-size:.82rem;">Home</a>
+          <a href="cart.html" style="color:rgba(255,255,255,.45);font-size:.82rem;">Cart</a>
+          <a href="contact.html" style="color:rgba(255,255,255,.45);font-size:.82rem;">Contact</a>
+        </div>
+        <div class="d-flex gap-2">
+          <span class="pay-chip">UPI</span>
+          <span class="pay-chip">Visa</span>
+          <span class="pay-chip">Mastercard</span>
+          <span class="pay-chip">COD</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="btt" title="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- SCRIPT -->
+  <script>
+    /* ── DATA ─────────────────────────────────────── */
+    const PRODUCTS = [
+      { id: 'tomato', name: 'Heirloom Cherry Tomatoes', price: 40, orig: 55, img: 'https://images.unsplash.com/photo-1546470427-e26264be0b0d?w=600&q=80', cat: 'Vegetables', tag: 'organic', rating: 4.9, reviews: 124, unit: 'per kg' },
+      { id: 'broccoli', name: 'Crown Broccoli, Organic', price: 60, orig: null, img: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=600&q=80', cat: 'Vegetables', tag: 'fresh', rating: 4.7, reviews: 87, unit: 'per kg' },
+      { id: 'milk', name: 'Full Cream Organic Milk', price: 28, orig: null, img: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600&q=80', cat: 'Dairy', tag: 'organic', rating: 4.9, reviews: 256, unit: '500 ml' },
+      { id: 'apple', name: 'Himachal Fuji Apples', price: 160, orig: 200, img: 'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=600&q=80', cat: 'Fruits', tag: 'sale', rating: 4.8, reviews: 198, unit: 'per kg' },
+      { id: 'eggs', name: 'Free-Range Brown Eggs', price: 75, orig: null, img: 'https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?w=600&q=80', cat: 'Eggs', tag: 'fresh', rating: 5.0, reviews: 312, unit: '12 pcs' },
+      { id: 'lemon', name: 'Seedless Kagzi Lemons', price: 20, orig: null, img: 'https://images.unsplash.com/photo-1590502593747-42a996133562?w=600&q=80', cat: 'Fruits', tag: null, rating: 4.6, reviews: 78, unit: '6 pcs' },
+      { id: 'corn', name: 'Baby Sweet Corn, Fresh', price: 25, orig: null, img: 'https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=600&q=80', cat: 'Vegetables', tag: 'new', rating: 4.9, reviews: 94, unit: 'per pc' },
+      { id: 'spinach', name: 'Tender Baby Spinach', price: 35, orig: null, img: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=600&q=80', cat: 'Vegetables', tag: 'organic', rating: 4.8, reviews: 166, unit: '250 g' },
+    ];
+
+    const TAG_LABEL = { organic: 'Organic', sale: 'Sale', fresh: 'Fresh', new: 'New' };
+    const TAG_CLASS = { organic: 'b-organic', sale: 'b-sale', fresh: 'b-fresh', new: 'b-new' };
+
+    /* ── CART ─────────────────────────────────────── */
+    let cart = JSON.parse(localStorage.getItem('gm_cart') || '[]');
+    function saveCart() { localStorage.setItem('gm_cart', JSON.stringify(cart)); }
+    function updateBadge() {
+      const n = cart.reduce((s, i) => s + i.qty, 0);
+      const el = document.getElementById('cartCount');
+      if (el) { el.textContent = n || ''; el.classList.toggle('on', n > 0); }
+    }
+    function addToCart(id, name, price, img, unit, btn) {
+      const ex = cart.find(i => i.id === id);
+      if (ex) ex.qty++; else cart.push({ id, name, price, img, unit, qty: 1 });
+      saveCart(); updateBadge();
+      showToast('✓  ' + name + ' added!');
+      if (btn) { btn.classList.remove('bounce'); void btn.offsetWidth; btn.classList.add('bounce'); }
+    }
+
+    /* ── TOAST ────────────────────────────────────── */
+    function showToast(msg) {
+      let t = document.querySelector('.toast-msg');
+      if (!t) { t = document.createElement('div'); t.className = 'toast-msg'; document.body.appendChild(t); }
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    /* ── STATE ────────────────────────────────────── */
+    let activeCat = 'all';
+    let activeTag = null;
+    let searchQ = '';
+    let currentPage = 1;
+    const PER_PAGE = 8;
+
+    /* ── FILTER + SORT ────────────────────────────── */
+    function getFiltered() {
+      const maxPrice = +document.getElementById('priceRange').value;
+      const sortVal = document.getElementById('sortSelect').value;
+      const checkedCats = [...document.querySelectorAll('input[data-cat]:checked:not([data-cat="all"])')].map(e => e.dataset.cat);
+      const allChecked = document.querySelector('input[data-cat="all"]')?.checked;
+      const checkedTags = [...document.querySelectorAll('input[data-tag]:checked')].map(e => e.dataset.tag);
+
+      let list = PRODUCTS.filter(p => {
+        if (p.price > maxPrice) return false;
+        if (searchQ && !p.name.toLowerCase().includes(searchQ) && !p.cat.toLowerCase().includes(searchQ)) return false;
+        if (activeCat !== 'all') {
+          if (activeTag) { if (p.tag !== activeCat) return false; }
+          else { if (p.cat !== activeCat) return false; }
+        }
+        if (!allChecked && checkedCats.length && !checkedCats.includes(p.cat)) return false;
+        if (checkedTags.length && !checkedTags.includes(p.tag)) return false;
+        return true;
+      });
+
+      if (sortVal === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (sortVal === 'price-desc') list.sort((a, b) => b.price - a.price);
+      if (sortVal === 'rating') list.sort((a, b) => b.rating - a.rating);
+      return list;
+    }
+
+    /* ── RENDER ───────────────────────────────────── */
+    function renderGrid() {
+      const filtered = getFiltered();
+      const total = filtered.length;
+      const pages = Math.max(1, Math.ceil(total / PER_PAGE));
+      if (currentPage > pages) currentPage = 1;
+      const slice = filtered.slice((currentPage - 1) * PER_PAGE, currentPage * PER_PAGE);
+
+      const grid = document.getElementById('shopGrid');
+      const empty = document.getElementById('emptyState');
+      document.getElementById('countLabel').textContent = total;
+
+      if (!total) {
+        grid.innerHTML = '';
+        empty.style.display = 'block';
+        document.getElementById('pagination').innerHTML = '';
+        return;
+      }
+      empty.style.display = 'none';
+
+      grid.innerHTML = slice.map(p => `
+    <div class="col">
+      <div class="prod-card">
+        <div class="prod-img-wrap">
+          <img src="${p.img}" alt="${p.name}" loading="lazy"
+               onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=600&q=80'">
+          ${p.tag ? `<span class="badge ${TAG_CLASS[p.tag]}">${TAG_LABEL[p.tag]}</span>` : ''}
+        </div>
+        <div class="prod-body">
+          <div class="prod-cat">${p.cat}</div>
+          <div class="prod-name">${p.name}</div>
+          <div class="prod-stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5 - Math.floor(p.rating))} <span>(${p.reviews})</span></div>
+          <div class="prod-foot">
+            <div class="prod-price">₹${p.price}<sub>/${p.unit}</sub>${p.orig ? `<del>₹${p.orig}</del>` : ''}</div>
+            <button class="atc"
+              onclick="addToCart('${p.id}','${p.name.replace(/'/g, "\\'")}',${p.price},'${p.img}','${p.unit}',this)"
+              title="Add to cart"><i class="bi bi-plus-lg"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>`).join('');
+
+      // Pagination
+      const pag = document.getElementById('pagination');
+      if (pages <= 1) { pag.innerHTML = ''; return; }
+      pag.innerHTML =
+        `<button class="page-btn" onclick="goPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>‹</button>` +
+        Array.from({ length: pages }, (_, i) =>
+          `<button class="page-btn ${i + 1 === currentPage ? 'on' : ''}" onclick="goPage(${i + 1})">${i + 1}</button>`
+        ).join('') +
+        `<button class="page-btn" onclick="goPage(${currentPage + 1})" ${currentPage === pages ? 'disabled' : ''}>›</button>`;
+    }
+
+    function goPage(n) {
+      const pages = Math.ceil(getFiltered().length / PER_PAGE);
+      if (n < 1 || n > pages) return;
+      currentPage = n;
+      renderGrid();
+      window.scrollTo({ top: 200, behavior: 'smooth' });
+    }
+
+    /* ── HANDLERS ─────────────────────────────────── */
+    function handleCat(el) {
+      if (el.dataset.cat === 'all') {
+        document.querySelectorAll('input[data-cat]:not([data-cat="all"])').forEach(c => c.checked = false);
+      } else {
+        document.querySelector('input[data-cat="all"]').checked = false;
+      }
+      currentPage = 1; renderGrid();
+    }
+    function mobileCat(btn, cat) {
+      document.querySelectorAll('.filter-strip .fchip').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      activeCat = cat; activeTag = false;
+      currentPage = 1; renderGrid();
+    }
+    function mobileTag(btn, tag) {
+      document.querySelectorAll('.filter-strip .fchip').forEach(b => b.classList.remove('on'));
+      btn.classList.add('on');
+      activeCat = tag; activeTag = true;
+      currentPage = 1; renderGrid();
+    }
+    function searchProducts(q) {
+      searchQ = q.toLowerCase().trim();
+      currentPage = 1; renderGrid();
+    }
+    function resetFilters() {
+      document.querySelectorAll('input[data-cat]').forEach(el => el.checked = el.dataset.cat === 'all');
+      document.querySelectorAll('input[data-tag]').forEach(el => el.checked = false);
+      document.getElementById('priceRange').value = 200;
+      document.getElementById('priceLabel').textContent = '₹200';
+      document.getElementById('sortSelect').value = 'default';
+      document.getElementById('navSearch').value = '';
+      activeCat = 'all'; activeTag = false; searchQ = '';
+      document.querySelectorAll('.filter-strip .fchip').forEach((b, i) => b.classList.toggle('on', i === 0));
+      currentPage = 1; renderGrid();
+    }
+
+    /* ── BACK TO TOP ──────────────────────────────── */
+    const btt = document.getElementById('btt');
+    window.addEventListener('scroll', () => btt.classList.toggle('show', scrollY > 400), { passive: true });
+    btt.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+    /* ── INIT ─────────────────────────────────────── */
+    updateBadge();
+    renderGrid();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — GroceryMart</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav class="gm-nav w-100">
+    <div class="container-xl h-100 d-flex align-items-center justify-content-between gap-2">
+      <a href="index.html" class="navbar-brand p-0"><span class="nav-pip"></span>GroceryMart</a>
+      <ul class="nav-links d-none d-lg-flex list-unstyled mb-0 gap-1">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="shop.html" class="nav-link">Shop</a></li>
+        <li><a href="cart.html" class="nav-link">Cart</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2">
+        <button class="nav-icon-btn" data-cartbtn onclick="location.href='cart.html'"><i class="bi bi-bag"></i><span
+            class="cart-badge">0</span></button>
+        <button class="nav-icon-btn d-none d-md-grid"><i class="bi bi-person"></i></button>
+        <button class="gm-toggler d-lg-none">
+          <div class="toggler-line"></div>
+          <div class="toggler-line"></div>
+          <div class="toggler-line"></div>
+        </button>
+      </div>
+    </div>
+  </nav>
+  <div class="gm-mobile-menu">
+    <a href="index.html">Home</a><a href="shop.html">Shop</a><a href="cart.html">Cart</a><a
+      href="contact.html">Contact</a>
+  </div>
+
+  <div class="page-header">
+    <div class="container-xl">
+      <ol class="breadcrumb-gm">
+        <li><a href="index.html">Home</a></li>
+        <li class="px-2 opacity-50">/</li>
+        <li>Contact</li>
+      </ol>
+      <h1>Say hello.</h1>
+      <p>We're a real team. We read every message and reply within 24 hours.</p>
+    </div>
+  </div>
+
+  <section class="py-5 py-lg-6 bg-paper">
+    <div class="container-xl">
+      <div class="row g-4 g-lg-5 align-items-start">
+
+        <!-- Left: info + FAQ -->
+        <div class="col-12 col-lg-5">
+          <div class="sr-left">
+            <p class="overline mb-3">Find us</p>
+            <div class="ci-card mb-2">
+              <div class="ci-icon">📍</div>
+              <div>
+                <div class="ci-label">Address</div>
+                <div class="ci-val">c2 bhagvati flat kalo 382721</div>
+              </div>
+            </div>
+            <div class="ci-card mb-2">
+              <div class="ci-icon">📞</div>
+              <div>
+                <div class="ci-label">Phone</div>
+                <div class="ci-val"><a href="tel:+919876543210">+91 9106432474</a></div>
+              </div>
+            </div>
+            <div class="ci-card mb-2">
+              <div class="ci-icon">✉️</div>
+              <div>
+                <div class="ci-label">Email</div>
+                <div class="ci-val"><a href="mailto:hello@grocerymart.in">anshgajjar2627@grocerymart.in</a></div>
+              </div>
+            </div>
+            <div class="ci-card mb-4">
+              <div class="ci-icon">🕐</div>
+              <div>
+                <div class="ci-label">Hours</div>
+                <div class="ci-val">Monday – Sunday, 6 AM to 11 PM</div>
+              </div>
+            </div>
+
+            <!-- City image -->
+            <div class="rounded-3 overflow-hidden mb-4 sr-left" style="height:200px;position:relative">
+              <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=800&q=80" alt="Ahmedabad skyline"
+                style="width:100%;height:100%;object-fit:cover;filter:saturate(.65)">
+              <div
+                style="position:absolute;inset:0;background:rgba(24,24,21,.45);display:flex;align-items:center;justify-content:center">
+                <span style="color:white;font-family:var(--ff-display);font-size:1.1rem;font-weight:700">📍 Kalo
+                  Gandhinager, Gujarat</span>
+              </div>
+            </div>
+
+            <!-- FAQ -->
+            <p class="overline mb-3">Common questions</p>
+            <div style="border-top:1px solid var(--gm-cream)">
+              <details class="py-3" style="border-bottom:1px solid var(--gm-cream)">
+                <summary
+                  style="cursor:pointer;font-weight:600;font-size:.87rem;list-style:none;display:flex;justify-content:space-between;align-items:center">
+                  How fast is delivery? <span>+</span>
+                </summary>
+                <p style="margin-top:10px;font-size:.82rem;color:var(--gm-stone);line-height:1.75">Express delivers in
+                  under 30 minutes. Scheduled slots arrive within a 2-hour window.</p>
+              </details>
+              <details class="py-3" style="border-bottom:1px solid var(--gm-cream)">
+                <summary
+                  style="cursor:pointer;font-weight:600;font-size:.87rem;list-style:none;display:flex;justify-content:space-between;align-items:center">
+                  Are all products really organic? <span>+</span>
+                </summary>
+                <p style="margin-top:10px;font-size:.82rem;color:var(--gm-stone);line-height:1.75">Yes. Every product
+                  carries a valid NPOP, USDA or equivalent certificate. We verify docs from every farm partner.</p>
+              </details>
+              <details class="py-3" style="border-bottom:1px solid var(--gm-cream)">
+                <summary
+                  style="cursor:pointer;font-weight:600;font-size:.87rem;list-style:none;display:flex;justify-content:space-between;align-items:center">
+                  What if I'm not satisfied? <span>+</span>
+                </summary>
+                <p style="margin-top:10px;font-size:.82rem;color:var(--gm-stone);line-height:1.75">We collect the item
+                  and refund within 2 hours. No forms, no questions asked.</p>
+              </details>
+              <details class="py-3" style="border-bottom:1px solid var(--gm-cream)">
+                <summary
+                  style="cursor:pointer;font-weight:600;font-size:.87rem;list-style:none;display:flex;justify-content:space-between;align-items:center">
+                  What payment methods? <span>+</span>
+                </summary>
+                <p style="margin-top:10px;font-size:.82rem;color:var(--gm-stone);line-height:1.75">UPI, Google Pay,
+                  PhonePe, all major credit/debit cards, net banking and cash on delivery.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: contact form -->
+        <div class="col-12 col-lg-7">
+          <div class="gm-card p-4 p-md-5 sr-right">
+            <p class="overline mb-2">Send a message</p>
+            <h3 class="mb-4">We'll reply within 24 hours.</h3>
+            <form id="contactForm">
+              <div class="row g-3">
+                <div class="col-12 col-sm-6 field"><label>First name</label><input class="form-control" type="text"
+                    placeholder="Name" required></div>
+                <div class="col-12 col-sm-6 field"><label>Last name</label><input class="form-control" type="text"
+                    placeholder="Sername"></div>
+                <div class="col-12 field"><label>Email</label><input class="form-control" type="email"
+                    placeholder="example@email.com" required></div>
+                <div class="col-12 field"><label>Phone</label><input class="form-control" type="tel"
+                    placeholder="+91 9106432474"></div>
+                <div class="col-12 field">
+                  <label>Subject</label>
+                  <select class="form-select">
+                    <option>Order issue</option>
+                    <option>Product quality</option>
+                    <option>Delivery problem</option>
+                    <option>Refund request</option>
+                    <option>Wholesale enquiry</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <div class="col-12 field">
+                  <label>Message</label>
+                  <textarea class="form-control" rows="5" placeholder="Tell us what's on your mind…" required
+                    style="resize:vertical"></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn-gm btn-forest w-100 d-flex justify-content-center">
+                    Send message <i class="bi bi-arrow-right"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="wave-wrap" style="background:var(--gm-paper)">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" height="60">
+      <path class="wave-path"
+        d="M0,30 C200,60 400,0 640,30 C840,60 1040,0 1260,30 C1360,45 1420,15 1440,30 L1440,60 L0,60 Z"
+        fill="#181815" />
+    </svg>
+  </div>
+  <footer class="py-5">
+    <div class="container-xl">
+      <div class="row g-4">
+        <div class="col-12 col-md-6 col-lg-5">
+          <div class="footer-brand mb-3"><span class="dot"></span>GroceryMart</div>
+          <p style="font-size:.84rem;line-height:1.85;margin-bottom:20px">Your trusted source for organic produce, dairy
+            &amp; pantry staples. Delivered in 30 minutes, every day.</p>
+          <div class="d-flex gap-2">
+            <a href="#" class="soc-btn"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="soc-btn"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="soc-btn"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <p class="f-title">Navigate</p>
+          <ul class="f-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="checkout.html">Checkout</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <p class="f-title">Get in touch</p>
+          <ul class="f-links">
+            <li>c2 bhagvati flat kalo </li>
+            <li><a href="tel:+919876543210">+91 9106432474</a></li>
+            <li><a href="mailto:hello@grocerymart.in">anshgajjar2627@grocerymart.in</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4 pt-4"
+        style="border-top:1px solid rgba(248,244,236,.08)">
+        <p style="font-size:.75rem;margin:0">© anshgajjar 2026 GroceryMart. All rights reserved.</p>
+        <div class="d-flex gap-2"><span class="pay-chip">UPI</span><span class="pay-chip">Visa</span><span
+            class="pay-chip">MC</span><span class="pay-chip">COD</span></div>
+      </div>
+    </div>
+  </footer>
+  <button id="btt"><i class="bi bi-arrow-up"></i></button>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="images.js"></script>
+  <script src="main.js"></script>
+</body>
+
+</html>
